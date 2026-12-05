@@ -31,7 +31,7 @@ Shared by `/walk:walk` and `/walk:debug-walk`. `<skill dir>` below is the walk s
 - Secret-bearing files (`.env*`, `*.env`, `*.env.*`, `.netrc`, `_netrc`, `.npmrc`, `.pgpass`, `.pypirc`, `.htpasswd`, `.git-credentials`, `.s3cfg`, `.boto`, `.my.cnf`, `.dockercfg`, `kubeconfig`, `.kube/config`, `.docker/config.json`, `.git/config`, `id_rsa*`, `id_dsa*`, `id_ed25519*`, `id_ecdsa*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`, `*.ppk`, `*.p8`, `*.tfvars`, `*.tfstate`, `*secret*`, `*credential*`, `*token*`, `*password*`, `*passwd*`, `*apikey*`, `*api_key*`, `*api-key*`, `*service-account*`, `*service_account*`; a symlink matches by its own name or its target's; any file holding a `-----BEGIN … PRIVATE KEY-----` block) become one `(skipped: secret-bearing file)` row automatically; keep the step so the tour says the file is there. The file must exist, or be a symlink in the root whose target is missing (a dangling `.env` → `.env.local` in a fresh clone); a secret symlink whose target is outside the root is never a step: name it in a neighbouring caption. Give it `start: 1, end: 1`; the builder drops its `focus`. Its caption says what the file is for, never a value from it. Beyond private-key blocks the skip goes by file name: a key literal inside ordinary source shows as written, so say so in that step's caption instead of repeating the value.
 - `caption`: why this step matters and what to notice, in one or two plain sentences, not a restatement of the code. In a trace, never quote a debugger value in a caption, title, note or jump; refer to the `vars` row by name (the builder can hide the row's value, not your copy of it). The exceptions: an exception message (mapping table), the top out-of-root frame as `function file:line`, and the exit code.
 - `jumps`: the calls worth diving into from this step, as `{"label": "Into apply_discount", "prompt": "walk: jump into pricing.apply_discount"}`.
-- `stop`: makes the spec a `/debug-walk` live card (below): the stop's number in the live session, 1 for the first. The builder then uses the live template and writes the five step buttons itself, each prompt carrying this number; a live spec with `jumps` is an `ERROR`.
+- `stop`: makes the spec a `/walk:debug-walk` live card (below): the stop's number in the live session, 1 for the first. The builder then uses the live template and writes the five step buttons itself, each prompt carrying this number; a live spec with `jumps` is an `ERROR`.
 
 ## Prompts the widget sends
 
@@ -44,7 +44,7 @@ A click puts text in the message box (it replaces any half-typed draft); the use
 | a jump's `prompt` | a jump button |
 | `debug-walk: step over (stop <n>)` / `step into (stop <n>)` / `step out (stop <n>)` / `continue (stop <n>)` / `stop (stop <n>)` | live card buttons, written by the builder from the spec's `stop`; `<n>` is the stop the card shows, so a click on an older card is stale (debug-walk step 7) |
 
-## Stop → step mapping (`/debug-walk`)
+## Stop → step mapping (`/walk:debug-walk`)
 
 | Step field | From the stop answer |
 |---|---|
