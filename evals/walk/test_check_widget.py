@@ -129,7 +129,7 @@ class CheckWidgetTests(unittest.TestCase):
             return [{"name": name, "before": None, "after": value, "state": "new"}]
         for field, value in (("vars", var("k", "'sk-l" "ive-demo-0000'")),
                              ("vars", [{"name": "c", "before": "{'password': 'hunter2'}", "after": "1", "state": "changed"}]),
-                             ("stack", ["f(token='ghp_abcdefghijklmnopqrstuvwxyz0123')  a.py:1"]),
+                             ("stack", ["f(token='ghp_" "abcdefghijklmnopqrstuvwxyz0123')  a.py:1"]),
                              ("vars", var("r", "{'accessToken': 'Zx9pQ2mNabcdef77'}")),
                              ("vars", var("f", "[('password', 'hunter2pass')]")),
                              ("vars", var("b", "{b'password': b'hunter2pass'}")),

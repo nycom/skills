@@ -201,15 +201,15 @@ class ShapeTextTests(unittest.TestCase):
         "rk_l" "ive_abcdefgh12345678": R,
         "x ghp_" "abcdefghijklmnopqrstuvwxyz0123456789 y": "x %s y" % R,
         "gith" "ub_pat_11ABCDEFG0123456789_abcdefghij": R,
-        "gho_abcdefghijklmnopqrst1234": R,
-        "ghs_abcdefghijklmnopqrst1234": R,
+        "gho_" "abcdefghijklmnopqrst1234": R,
+        "ghs_" "abcdefghijklmnopqrst1234": R,
         "AKIA" "ABCDEFGHIJKLMNOP": R,
         "AKIA" "ABCDEFGHIJKLMNOPAKIA" "ABCDEFGHIJKLMNOP": R + R,
         "xoxb" "-1234567890-abcdefghij": R,
         "xapp" "-1-A0123456789-0123456789-abcdef": R,
         "glpa" "t-abcdefghij0123456789": R,
         "npm_" "abcdefghijklmnopqrstuvwxyz0123456789": R,
-        "AIzaSyA1234567890abcdefghijklmnopqrstu": R,
+        "AIza" "SyA1234567890abcdefghijklmnopqrstu": R,
         "eyJh" "bGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abcdefabcdefabcdef": R,
         "----" "-BEGIN RSA PRIVATE KEY-----" + chr(92) + "nMIIabc" + chr(92) + "n-----END RSA PRIVATE KEY-----": R,
         "'postgres://admin:hunter2pass@db:5432/app'": "'postgres://admin:%s@db:5432/app'" % R,
@@ -315,7 +315,7 @@ class RedactValueTests(unittest.TestCase):
 
     def test_placeholder_must_be_whole(self):
         for name, raw in (("password", "<redacted:x> but really hunter2pass ghp_" + "Q" * 36),
-                          ("k", "<redacted:x> ghp_ABCDEFGHIJKLMNOPQRST"), ("x", "<redacted:x> token=abc")):
+                          ("k", "<redacted:x> ghp_" "ABCDEFGHIJKLMNOPQRST"), ("x", "<redacted:x> token=abc")):
             self.assertEqual(build_stepper.redact_value(name, raw), self.R, raw)
         for raw in ("<redacted:sensitive-name>", "<redacted:by-walk>", "<redacted:pattern-1>"):
             self.assertEqual(build_stepper.redact_value("password", raw), raw)
@@ -373,15 +373,15 @@ class RedactValueTests(unittest.TestCase):
 
 
 class EveryTextFieldTests(unittest.TestCase):
-    RAW = ("sk-l" "ive-demo-0000", "ghp_abcdefghijklmnopqrstuvwxyz0123", "hunter2pass", "AKIA" "ABCDEFGHIJKLMNOP")
+    RAW = ("sk-l" "ive-demo-0000", "ghp_" "abcdefghijklmnopqrstuvwxyz0123", "hunter2pass", "AKIA" "ABCDEFGHIJKLMNOP")
 
     def spec(self):
-        return {"title": "tour ghp_abcdefghijklmnopqrstuvwxyz0123", "mode": "trace", "steps": [
+        return {"title": "tour ghp_" "abcdefghijklmnopqrstuvwxyz0123", "mode": "trace", "steps": [
             step("pricing.py", 6, 11, focus=[9],
                  caption="Raised ValueError: bad key sk-l" "ive-demo-0000, url 'postgres://admin:hunter2pass@db/app'",
-                 vars_label="seen ghp_abcdefghijklmnopqrstuvwxyz0123",
+                 vars_label="seen ghp_" "abcdefghijklmnopqrstuvwxyz0123",
                  vars=[{"name": "price", "before": None, "after": "1", "state": "new"}],
-                 jumps=[{"label": "Into ghp_abcdefghijklmnopqrstuvwxyz0123", "prompt": "walk: why AKIA" "ABCDEFGHIJKLMNOP"}])]}
+                 jumps=[{"label": "Into ghp_" "abcdefghijklmnopqrstuvwxyz0123", "prompt": "walk: why AKIA" "ABCDEFGHIJKLMNOP"}])]}
 
     def test_builder_scrubs_caption_title_label_jumps(self):
         r = run_spec(self.spec(), CART)
