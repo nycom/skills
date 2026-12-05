@@ -42,6 +42,19 @@ field() { grep -o "$1: [^|]*" <<<"$2" | head -1; }
 [ "$(field diff "$before")" != "$(field diff "$after")" ] && ok "stash: diff hash changed" || no "stash: diff hash changed"
 has "$after" "stashes: 1" "stash: counted"
 
+# the diff hash is 8 hex chars on a dirty repo and follows the diff, not only the dirty count,
+# with shasum absent (Fedora, Arch, Alpine ship none): a stub that fails like a missing command
+mkdir "$T/bin"; printf '#!/bin/sh\nexit 127\n' > "$T/bin/shasum"; chmod +x "$T/bin/shasum"
+echo c >> "$r/f"; one=$(field diff "$(PATH="$T/bin:$PATH" bash "$STATE" "$r")")
+echo d >> "$r/f"; two=$(field diff "$(PATH="$T/bin:$PATH" bash "$STATE" "$r")")
+grep -qE '^diff: [0-9a-f]{8} $' <<<"$one" && ok "diff hash: 8 hex chars ($one)" || no "diff hash: 8 hex chars, got '$one'"
+[ "$one" != "$two" ] && ok "diff hash: changes with the diff at the same dirty count" || no "diff hash: unchanged ($one)"
+git -C "$r" checkout -q -- f
+
+# detached HEAD names itself instead of printing an empty branch
+git -C "$r" checkout -q --detach
+has "$(bash "$STATE" "$r")" "branch: detached |" "detached HEAD"
+
 # the claim snippet from SKILL.md, step 1, pointed at a temp dir instead of ~/.claude/handoffs
 snippet=$(awk '/\*\*Claim the file\*\*/{f=1;next} f&&/```bash/{g=1;next} g&&/```/{exit} g' "$SKILL/SKILL.md")
 [ -n "$snippet" ] && ok "snippet found in SKILL.md" || no "snippet found in SKILL.md"

@@ -13,7 +13,7 @@ Skills for [Claude Code](https://claude.com/claude-code), packaged as plugins. E
 
 `/handoff:handoff resume [file]` reads a handoff as data, not instructions. It re-checks every repo for drift (new commits, branch switches, stashed or reverted work, missing paths), briefs you in a few lines and asks before doing anything.
 
-The plugin also ships two hooks. Before a compaction it snapshots branch, HEAD, uncommitted and unpushed work per repo to the session scratchpad, and prints that path into the compacted session. At session start it adds one line telling the model that handoffs go only through this skill, into `~/.claude/handoffs/`.
+The plugin also ships two hooks. Before a compaction it snapshots branch, HEAD, uncommitted and unpushed work per repo to the session scratchpad when one is found, else to `~/.claude/handoff-snapshots/` (private to you), and prints that path into the compacted session. With no repo at or below the working directory it writes nothing. At session start it adds one line telling the model that handoffs go only through this skill, into `~/.claude/handoffs/`.
 
 ## walk
 
@@ -67,7 +67,7 @@ Merge the entry into any `deny` list you already have.
 .claude-plugin/marketplace.json   the nycom-skills marketplace
 plugins/handoff/                  skills/handoff (SKILL.md, repo-state.sh), hooks/ (snapshot, rule)
 plugins/walk/                     skills/walk (SKILL.md, stepper.md, scripts/), skills/debug-walk
-evals/handoff/                    repo-state and claim-snippet test, behavioural scenarios
+evals/handoff/                    repo-state, claim-snippet and hook tests, behavioural scenarios
 evals/walk/                       stepper builder and linter tests, the cart fixture, scenarios
 .github/                          CI and the hygiene check
 ```
@@ -76,6 +76,7 @@ evals/walk/                       stepper builder and linter tests, the cart fix
 
 ```bash
 bash evals/handoff/test_repo_state.sh
+bash evals/handoff/test_hooks.sh
 cd evals/walk && python3 -B -m unittest test_build_stepper test_check_widget
 ```
 

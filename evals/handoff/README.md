@@ -1,6 +1,6 @@
 # handoff evals
 
-Two kinds: a scripted test for the parts that are plain shell, and behavioural scenarios for what the model does with the skill.
+Two kinds: scripted tests for the parts that are plain shell, and behavioural scenarios for what the model does with the skill.
 
 ## Scripted
 
@@ -8,7 +8,15 @@ Two kinds: a scripted test for the parts that are plain shell, and behavioural s
 bash evals/handoff/test_repo_state.sh
 ```
 
-Builds throwaway repos under `mktemp -d` and removes them on exit. It checks `repo-state.sh` (an upstream with one unpushed commit, no upstream, a plain directory, a missing path, and a stash that changes the diff hash while branch and sha stay equal) and the claim snippet copied out of `SKILL.md` step 1, pointed at a temp directory: the same name claimed three times gives three files, the slug `Feat/Auth: fix!` becomes `feat-auth-fix`, and an unwritable directory stops with `cannot claim`. CI runs it on every push.
+Builds throwaway repos under `mktemp -d` and removes them on exit. It checks `repo-state.sh` (an upstream with one unpushed commit, no upstream, a plain directory, a missing path, and a stash that changes the diff hash while branch and sha stay equal) and the claim snippet copied out of `SKILL.md` step 1, pointed at a temp directory: the same name claimed three times gives three files, the slug `Feat/Auth: fix!` becomes `feat-auth-fix`, and an unwritable directory stops with `cannot claim`. It also checks that the diff hash works without `shasum` and that a detached HEAD reads `branch: detached`.
+
+```bash
+bash evals/handoff/test_hooks.sh
+```
+
+Pipes hook event JSON through `hooks/snapshot.sh` and `hooks/rule.sh`, with `HOME`, `TMPDIR` and the scratchpad root pointed at a temp directory. It checks that PreCompact in a repo writes a private snapshot with the branch to `~/.claude/handoff-snapshots/<session>.md` (or to the session scratchpad when there is one), that SessionStart afterwards prints the path, that a plain directory with no child repos gets no file and a silent SessionStart, that the hook still works with `jq` hidden from `PATH` (python fallback), that empty or broken input exits 0 silently, and that `rule.sh` prints its one line.
+
+CI runs both on Linux, macOS and Windows (Git Bash) on every push.
 
 ## Behavioural scenarios
 
