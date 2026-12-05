@@ -1,11 +1,11 @@
-"""Build a /walk stepper widget fragment from a step spec.
+"""Build a /walk:walk stepper widget fragment from a step spec.
 
 Reads every code range from disk, skips secret-bearing files (name, symlink target, private-key block), hides a vars
 value whole when its name is sensitive or it holds a credential keyword or shape, replaces credential shapes in place
 in agent text, and emits a backslash-free HTML fragment whose data travels as base64 with an FNV-1a checksum.
 --markdown prints the no-widget fallback from the same scrubbed data instead. Unknown spec keys are errors.
-A spec with "stop" (a one-step trace) is a /debug-walk live card: the slim live template, which writes its five step
-buttons from the stop number; live_jumps(stop) is the same list, for --markdown and the tests.
+A spec with "stop" (a one-step trace) is a /walk:debug-walk live card: the slim live template, which writes its five
+step buttons from the stop number; live_jumps(stop) is the same list, for --markdown and the tests.
 Exit 0: fragment (or markdown) on stdout. Exit 1: ERROR on stderr. Exit 2: SPLIT on stderr, split as the line says.
 """
 import argparse
@@ -441,6 +441,9 @@ def markdown(data):
 
 
 def main(argv=None):
+    for stream in (sys.stdin, sys.stdout, sys.stderr):  # a Windows console or redirect defaults to cp1252
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--spec", required=True, help="spec JSON file, or - for stdin")
     ap.add_argument("--root", required=True, help="directory step files are relative to")

@@ -884,5 +884,28 @@ class EdgeTests(unittest.TestCase):
         self.assert_error({"title": "t", "steps": [step(jumps=[j] * 6)]}, "jumps")
 
 
+class LegacyConsoleEncodingTests(unittest.TestCase):
+    """A Windows console or redirect defaults to cp1252, which has no arrows: output must still be utf-8."""
+    ENV = dict(os.environ, PYTHONIOENCODING="cp1252")
+
+    def run_cp1252(self, args, stdin=None):
+        r = subprocess.run([sys.executable, str(SCRIPT)] + args, input=stdin, capture_output=True, env=self.ENV)
+        self.assertNotIn(b"Traceback", r.stderr)
+        self.assertEqual(r.returncode, 0, r.stderr.decode("utf-8", "replace"))
+        return r.stdout.decode("utf-8").replace("\r\n", "\n")
+
+    def test_fragment_from_stdin(self):
+        caption = "Arrows \u2192 \u25c0 \u2197 and caf\u00e9."
+        spec = json.dumps({"title": "t", "steps": [step(caption=caption)]}, ensure_ascii=False).encode("utf-8")
+        out = self.run_cp1252(["--spec", "-", "--root", str(CART)], stdin=spec)
+        self.assertIn("\u2192", out)
+        self.assertEqual(parse_data(out)["steps"][0]["caption"], caption)
+
+    def test_markdown_trace(self):
+        out = self.run_cp1252(["--spec", str(FIX / "spec_trace_return.json"), "--root", str(CART), "--markdown"])
+        self.assertIn("**Step 1/1 \u00b7 pricing.py:6\u201311**", out)
+        self.assertIn("  # \u25c0 8", out)
+
+
 if __name__ == "__main__":
     unittest.main()

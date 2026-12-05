@@ -1,5 +1,5 @@
 """Drive mcp-debugger over stdio without a Claude session: checks the tool
-contract /debug-walk relies on. Usage: python3 mcp_smoke.py [d1|d3|d7]"""
+contract /walk:debug-walk relies on. Usage: python3 mcp_smoke.py [d1|d3|d7]"""
 import json, os, subprocess, sys, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent

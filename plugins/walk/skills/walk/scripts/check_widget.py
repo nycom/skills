@@ -1,4 +1,4 @@
-"""Lint a /walk stepper fragment or saved .html.
+"""Lint a /walk:walk stepper fragment or saved .html.
 
 Exit 0 prints "OK <n> steps"; exit 1 prints one "FAIL <rule>: <detail>" line per
 problem on stdout. Rules:
@@ -184,6 +184,9 @@ def check(text, root=None):
 
 
 def main(argv=None):
+    for stream in (sys.stdin, sys.stdout, sys.stderr):  # a Windows console or redirect defaults to cp1252
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("file")
     ap.add_argument("--root", help="compare each step's code with the files under this directory")

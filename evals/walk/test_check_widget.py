@@ -1,4 +1,4 @@
-import base64, json, pathlib, re, subprocess, sys, tempfile, unittest
+import base64, json, os, pathlib, re, subprocess, sys, tempfile, unittest
 sys.dont_write_bytecode = True  # keep __pycache__ out of the plugin tree
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -240,6 +240,30 @@ class CheckWidgetTests(unittest.TestCase):
         self.assertTrue({"return_var", "secret", "secret_value", "checksum", "malformed", "nums", "missing"} <= rules, rules)
         for r in rules:
             self.assertIn(r, check_widget.__doc__, r)
+
+
+class LegacyConsoleEncodingTests(unittest.TestCase):
+    """A Windows console or redirect defaults to cp1252: findings that name a path must still print, as utf-8."""
+    ENV = dict(os.environ, PYTHONIOENCODING="cp1252")
+
+    def lint(self, path):
+        r = subprocess.run([sys.executable, str(SCRIPTS / "check_widget.py"), str(path)], capture_output=True, env=self.ENV)
+        self.assertNotIn(b"Traceback", r.stderr)
+        return r.returncode, r.stdout.decode("utf-8").strip()
+
+    def test_good_fragment(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "w.html"
+            p.write_text(build("spec_basic.json", CART), encoding="utf-8")
+            self.assertEqual(self.lint(p), (0, "OK 1 steps"))
+
+    def test_finding_with_non_ascii_path(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "walk \u2192 \u25c0.html"
+            code, out = self.lint(p)
+            self.assertEqual(code, 1, out)
+            self.assertTrue(out.startswith("FAIL missing"), out)
+            self.assertIn("walk \u2192 \u25c0.html", out)
 
 
 if __name__ == "__main__":
