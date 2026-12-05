@@ -1,0 +1,33 @@
+<div id="walk-WID" style="padding:0.5rem 0">
+<style>#walk-WID :focus-visible{outline:2px solid var(--fill-accent,#2563eb);outline-offset:-2px;z-index:1}#walk-WID .m{font-family:var(--font-mono,ui-monospace,Menlo,monospace)}#walk-WID .q{color:var(--text-muted,#888)}#walk-WID .l{color:var(--text-secondary,#666);margin:8px 0 4px}#walk-WID .w{white-space:pre-wrap;overflow-wrap:anywhere}#walk-WID .v{display:grid;grid-template-columns:fit-content(40%) minmax(0,1fr) max-content;column-gap:12px}#walk-WID .r{display:flex;white-space:pre;padding:0 12px 0 0}#walk-WID .g{position:sticky;left:0;flex:none;box-sizing:content-box;width:4ch;height:auto;min-height:0;margin:0;padding:0 12px 0 8px;border:0;border-radius:0;box-shadow:none;font:inherit;text-align:right;cursor:pointer;user-select:none;color:var(--text-muted,#888);background:var(--surface-1,#fff)}#walk-WID .f{background:var(--bg-warning,#fdf3d6)}#walk-WID .f .g{background:linear-gradient(var(--bg-warning,#fdf3d6),var(--bg-warning,#fdf3d6)),var(--surface-1,#fff)}</style>
+<h2 class="sr-only">Debugger stop STOPNUM: TITLE. The buttons below send the next debugger command.</h2>
+<div id="walk-file-WID" class="m" style="font-size:13px;font-weight:500;margin:0 0 8px"></div>
+<div id="walk-ctl-WID" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px"></div>
+<div id="walk-code-WID" class="m" style="border:0.5px solid var(--border,#ddd);border-radius:var(--radius,8px);overflow-x:auto;padding:6px 0;font-size:13px;line-height:20px;background:var(--surface-1,#fff)"></div>
+<p id="walk-cap-WID" style="font-size:14px;line-height:1.6;margin:10px 0 8px"></p>
+<div id="walk-vars-WID" style="font-size:13px"></div>
+<div id="walk-jumps-WID" style="margin-top:8px"></div>
+<p id="walk-note-WID" class="q" style="font-size:12px;margin:6px 0 0"></p>
+<p class="q" style="font-size:12px;margin:2px 0 0">Typing about this stop keeps the debugger session; an unrelated request ends it.</p>
+<script type="text/plain" id="walk-data-WID" data-sum="CHECKSUM">
+DATA
+</script>
+<script>
+(function(){var W="WID";function el(n){return document.getElementById("walk-"+n+"-"+W)}
+function ask(t){if(typeof sendPrompt==="function"){sendPrompt(t);return}if(navigator.clipboard){navigator.clipboard.writeText(t)}el("note").textContent="Copied, paste to ask"}
+function nd(g,t,c,p){var e=document.createElement(g);if(t!=null){e.textContent=String(t)}if(c){e.className=c}if(p){e.onclick=function(){ask(p)}}return e}
+try{var x=el("data"),r=x.textContent,b="",h=0x811c9dc5,i,c;for(i=0;i<r.length;i++){c=r.charCodeAt(i);if(c>32){b+=r.charAt(i);h=Math.imul(h^c,16777619)}}
+if(("0000000"+(h>>>0).toString(16)).slice(-8)!==x.getAttribute("data-sum")){throw 0}
+var d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}))),s=d.steps[0],at=s.file+":"+(s.focus.length?s.focus[0]:s.start),k=el("code"),v=el("vars"),w=k.appendChild(nd("div"));
+w.style.cssText="display:inline-block;min-width:100%;vertical-align:top";el("file").textContent="Stop "+d.stop+" · "+at;
+["Step over","Step into","Step out","Continue","Stop"].forEach(function(l,n){var e=el("ctl").appendChild(nd("button",l+" ↗",0,"debug-walk: "+l.toLowerCase()+" (stop "+d.stop+")"));if(n>3){e.style.cssText="margin-left:auto;color:var(--text-danger,#b42318)"}});
+s.code.split(String.fromCharCode(10)).forEach(function(t,n){var ln=s.nums[n],o=w.appendChild(nd("div",null,ln!==null&&s.focus.indexOf(ln)>=0?"r f":"r")),g=o.appendChild(ln===null?nd("span","","g"):nd("button",ln,"g","walk: explain "+s.file+":"+ln+" (step 1)"));
+if(ln===null){g.style.cursor="auto"}else{g.setAttribute("aria-label","Explain line "+ln);g.title="Explain this line"}o.appendChild(nd("span",t,ln===null?"q":0))});
+el("cap").textContent=s.caption;var vs=s.vars||[];
+if(s.vars_label||vs.length){v.appendChild(nd("div",s.vars_label||"variables","l"))}
+if(vs.length){var gr=v.appendChild(nd("div",null,"v m"));vs.forEach(function(y){gr.appendChild(nd("span",y.name,"w"));gr.appendChild(nd("span",y.state==="changed"?y.before+" → "+y.after:y.state==="gone"?y.before:y.after,"w"));gr.appendChild(nd("span",y.state,"q"))})}
+if(s.stack&&s.stack.length){v.appendChild(nd("div","stack","l"));s.stack.forEach(function(f){v.appendChild(nd("div",f,"w m"))})}
+el("jumps").appendChild(nd("button","Explain deeper ↗",0,"walk: go deeper on step 1 ("+at+")"));if(d.note){el("note").textContent=d.note}
+}catch(e){k=el("code");k.replaceChildren();k.textContent="Data damaged in transport. Ask Claude to render this tour again.";k.style.padding="12px"}})();
+</script>
+</div>

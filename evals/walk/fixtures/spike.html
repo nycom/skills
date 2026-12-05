@@ -1,0 +1,76 @@
+<div id="walk-w569840ef" tabindex="0" style="outline:none;padding:0.5rem 0">
+<h2 class="sr-only">Code walkthrough: spike, 3 steps. Use Prev and Next or the arrow keys.</h2>
+<div style="display:flex;align-items:center;gap:8px;margin:0 0 8px">
+<button id="walk-prev-w569840ef" aria-label="Previous step"><i class="ti ti-arrow-left" aria-hidden="true"></i> Prev</button>
+<button id="walk-next-w569840ef" aria-label="Next step">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+<span id="walk-pos-w569840ef" style="font-size:13px;color:var(--text-secondary,#666)"></span>
+<span id="walk-file-w569840ef" style="font-size:13px;color:var(--text-secondary,#666);font-family:var(--font-mono,ui-monospace,Menlo,monospace);margin-left:auto"></span>
+</div>
+<div id="walk-code-w569840ef" style="border:0.5px solid var(--border,#ddd);border-radius:var(--radius,8px);overflow-x:auto;padding:6px 0;font-family:var(--font-mono,ui-monospace,Menlo,monospace);font-size:13px;line-height:20px;background:var(--surface-1,#fff)"></div>
+<p id="walk-cap-w569840ef" style="font-size:14px;line-height:1.6;color:var(--text-primary,#222);margin:10px 0 8px"></p>
+<div id="walk-jumps-w569840ef" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<p id="walk-note-w569840ef" style="font-size:12px;color:var(--text-muted,#888);margin:6px 0 0"></p>
+<script type="text/plain" id="walk-data-w569840ef">eyJ0aXRsZSI6ICJzcGlrZSIsICJtb2RlIjogIndhbGsiLCAic3RlcHMiOiBbeyJmaWxlIjogImNhcnQucHkiLCAic3RhcnQiOiAxLCAiZW5kIjogNSwgImZvY3VzIjogWzVdLCAiY2FwdGlvbiI6ICJTaG9ydCBzdGVwOiB0aGUgY2FydCBrZWVwcyBhIGxpc3Qgb2YgaXRlbXMuIFByZXYvTmV4dCBzaG91bGQgbm90IG1vdmUgYmV0d2VlbiB0aGlzIDUtcm93IHN0ZXAgYW5kIHRoZSAyNC1yb3cgc3RlcCAzLiIsICJqdW1wcyI6IFt7ImxhYmVsIjogIkp1bXAgaW50byBhZGQiLCAicHJvbXB0IjogIndhbGs6IGp1bXAgaW50byBDYXJ0LmFkZCJ9XSwgImNvZGUiOiAiY2xhc3MgQ2FydDpcbiAgICBkZWYgX19pbml0X18oc2VsZik6XG4gICAgICAgIHNlbGYuaXRlbXMgPSBbXVxuXG4gICAgZGVmIGFkZChzZWxmLCBza3UsIHF0eSwgdW5pdF9wcmljZSk6In0sIHsiZmlsZSI6ICJob3N0aWxlLnR4dCIsICJzdGFydCI6IDEsICJlbmQiOiA3LCAiZm9jdXMiOiBbMSwgMl0sICJjYXB0aW9uIjogIkhvc3RpbGUgY29udGVudC4gRXZlcnkgbGluZSBtdXN0IHNob3cgZXhhY3RseSBhcyB3cml0dGVuLCBpbmNsdWRpbmcgdGhlIGNsb3Npbmcgc2NyaXB0IHRhZywgdGhlIGJvbGQgdGFnIGFzIHRleHQsIGNvbW1lbnRzLCBhIGJhY2t0aWNrIHRlbXBsYXRlLCBhIHRhYiwgYW4gYWNjZW50ZWQgZSwgYSBsaW5lIHNlcGFyYXRvciwgYW5kIGEgMzAwLWNoYXJhY3RlciBsaW5lIHRoYXQgc2Nyb2xscyBzaWRld2F5cy4iLCAiY29kZSI6ICJodG1sID0gXCI8L3NjcmlwdD48Yj5ib2xkPC9iPlwiXG4vKiBjICovIDwhLS0gYyAtLT5cbnRwbCA9IGBoZWxsbyAke3h9YFxuXHRpbmRlbnRlZCB3aXRoIGEgdGFiXG5jYWbDqSDigKggYWZ0ZXIgYSBsaW5lIHNlcGFyYXRvclxubG9uZyA9IFwieHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHhcIlxuZW5kIn0sIHsiZmlsZSI6ICJwcmljaW5nLnB5IiwgInN0YXJ0IjogMTAsICJlbmQiOiAzMywgImZvY3VzIjogWzMxLCAzMiwgMzNdLCAiY2FwdGlvbiI6ICJUYWxsIHN0ZXAsIDI0IHJvd3MuIFRoZSBwbGFudGVkIGJ1ZzogdGhlIDEwIHBlcmNlbnQgZGlzY291bnQgaXMgYXBwbGllZCB0d2ljZSBmb3IgMTAgb3IgbW9yZSBpdGVtcy4iLCAiY29kZSI6ICJkZWYgYXBwbHlfZGlzY291bnQocHJpY2UsIHF0eSk6XG4gICAgIyBydWxlIDFcbiAgICAjIHJ1bGUgMlxuICAgICMgcnVsZSAzXG4gICAgIyBydWxlIDRcbiAgICAjIHJ1bGUgNVxuICAgICMgcnVsZSA2XG4gICAgIyBydWxlIDdcbiAgICAjIHJ1bGUgOFxuICAgICMgcnVsZSA5XG4gICAgIyBydWxlIDEwXG4gICAgIyBydWxlIDExXG4gICAgIyBydWxlIDEyXG4gICAgIyBydWxlIDEzXG4gICAgIyBydWxlIDE0XG4gICAgIyBydWxlIDE1XG4gICAgIyBydWxlIDE2XG4gICAgIyBydWxlIDE3XG4gICAgIyBydWxlIDE4XG4gICAgIyBydWxlIDE5XG4gICAgIyBydWxlIDIwXG4gICAgaWYgcXR5ID49IDEwOlxuICAgICAgICBwcmljZSAqPSAwLjlcbiAgICBwcmljZSAqPSAwLjkgaWYgcXR5ID49IDEwIGVsc2UgMSJ9XX0=</script>
+<script>
+(function () {
+  var W = "w569840ef";
+  var root = document.getElementById("walk-" + W);
+  var NL = String.fromCharCode(10);
+  var b64 = document.getElementById("walk-data-" + W).textContent.trim();
+  var data = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), function (ch) { return ch.charCodeAt(0); })));
+  var el = function (n) { return document.getElementById("walk-" + n + "-" + W); };
+  var k = 0, n = data.steps.length;
+  var maxRows = Math.max.apply(null, data.steps.map(function (s) { return s.code.split(NL).length; }));
+  el("code").style.minHeight = (maxRows * 20 + 12) + "px";
+  function ask(text) {
+    if (typeof sendPrompt === "function") { sendPrompt(text); return; }
+    if (navigator.clipboard) { navigator.clipboard.writeText(text); }
+    el("note").textContent = "Copied, paste to ask";
+  }
+  function render() {
+    var s = data.steps[k];
+    el("pos").textContent = "Step " + (k + 1) + "/" + n;
+    el("file").textContent = s.file + ":" + s.start + "–" + s.end;
+    var panel = el("code");
+    panel.replaceChildren();
+    s.code.split(NL).forEach(function (text, i) {
+      var line = s.start + i;
+      var row = document.createElement("div");
+      row.style.cssText = "display:flex;white-space:pre;min-width:max-content;padding:0 12px 0 0";
+      if (s.focus.indexOf(line) >= 0) { row.style.background = "var(--bg-warning,#fdf3d6)"; }
+      var g = document.createElement("button");
+      g.textContent = String(line);
+      g.setAttribute("aria-label", "Explain line " + line);
+      g.title = "Explain this line";
+      g.style.cssText = "all:unset;cursor:pointer;width:4ch;text-align:right;padding:0 12px 0 8px;color:var(--text-muted,#999);user-select:none;flex:none";
+      g.onclick = function () { ask("walk: explain " + s.file + ":" + line + " (step " + (k + 1) + ")"); };
+      var c = document.createElement("span");
+      c.textContent = text;
+      row.appendChild(g); row.appendChild(c);
+      panel.appendChild(row);
+    });
+    el("cap").textContent = s.caption;
+    var j = el("jumps");
+    j.replaceChildren();
+    var deeper = document.createElement("button");
+    deeper.textContent = "Explain deeper ↗";
+    deeper.onclick = function () { ask("walk: go deeper on step " + (k + 1)); };
+    j.appendChild(deeper);
+    (s.jumps || []).forEach(function (jp) {
+      var b = document.createElement("button");
+      b.textContent = jp.label + " ↗";
+      b.onclick = function () { ask(jp.prompt); };
+      j.appendChild(b);
+    });
+  }
+  function go(d) { k = (k + d + n) % n; render(); }
+  el("prev").onclick = function () { go(-1); };
+  el("next").onclick = function () { go(1); };
+  root.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); }
+    if (e.key === "ArrowRight") { go(1); e.preventDefault(); }
+  });
+  render();
+})();
+</script>
+</div>

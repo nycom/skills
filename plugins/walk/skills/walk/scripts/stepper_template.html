@@ -1,0 +1,140 @@
+<div id="walk-WID" tabindex="0" style="padding:0.5rem 0">
+<style>#walk-WID:focus-visible,#walk-WID :focus-visible{outline:2px solid var(--fill-accent,#2563eb);outline-offset:-2px;z-index:1}</style>
+<h2 class="sr-only" id="walk-head-WID">Code walkthrough: TITLE, NSTEPS steps. Use Prev and Next or the arrow keys, Shift with an arrow to scroll the code.</h2>
+<div style="display:flex;align-items:center;gap:8px;margin:0 0 8px">
+<button id="walk-prev-WID" aria-label="Previous step"><i class="ti ti-arrow-left" aria-hidden="true"></i> Prev</button>
+<button id="walk-next-WID" aria-label="Next step">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+<span id="walk-pos-WID" style="font-size:13px;color:var(--text-secondary,#666)"></span>
+<span id="walk-file-WID" style="font-size:13px;color:var(--text-secondary,#666);font-family:var(--font-mono,ui-monospace,Menlo,monospace);margin-left:auto"></span>
+</div>
+<div id="walk-code-WID" style="border:0.5px solid var(--border,#ddd);border-radius:var(--radius,8px);overflow-x:auto;padding:6px 0;font-family:var(--font-mono,ui-monospace,Menlo,monospace);font-size:13px;line-height:20px;background:var(--surface-1,#fff)"></div>
+<p id="walk-cap-WID" style="font-size:14px;line-height:1.6;color:var(--text-primary,#222);margin:10px 0 8px"></p>
+<div id="walk-vars-WID" style="font-size:13px;color:var(--text-primary,#222)"></div>
+<div id="walk-jumps-WID" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+<p id="walk-note-WID" style="font-size:12px;color:var(--text-muted,#888);margin:6px 0 0"></p>
+<script type="text/plain" id="walk-data-WID" data-sum="CHECKSUM">
+DATA
+</script>
+<script>
+(function () {
+  var W = "WID";
+  var root = document.getElementById("walk-" + W);
+  var NL = String.fromCharCode(10);
+  var el = function (n) { return document.getElementById("walk-" + n + "-" + W); };
+  var mono = "font-family:var(--font-mono,ui-monospace,Menlo,monospace)";
+  var bg = "var(--surface-1,#fff)", hl = "var(--bg-warning,#fdf3d6)";
+  var wrap = "white-space:pre-wrap;overflow-wrap:anywhere";
+  var data = null, k = 0, n = 0;
+  function damaged() {
+    data = null;
+    var p = el("code");
+    p.replaceChildren();
+    p.textContent = "Data damaged in transport. Ask Claude to render this tour again.";
+    p.style.padding = "12px";
+  }
+  function fnv(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return ("0000000" + (h >>> 0).toString(16)).slice(-8);
+  }
+  function ask(text) {
+    if (typeof sendPrompt === "function") { sendPrompt(text); return; }
+    if (navigator.clipboard) { navigator.clipboard.writeText(text); }
+    el("note").textContent = "Copied, paste to ask";
+  }
+  function node(tag, text, css) {
+    var e = document.createElement(tag);
+    if (text !== undefined && text !== null) { e.textContent = String(text); }
+    if (css) { e.style.cssText = css; }
+    return e;
+  }
+  function render() {
+    var s = data.steps[k];
+    el("pos").textContent = "Step " + (k + 1) + "/" + n;
+    el("file").textContent = s.file + ":" + s.start + "–" + s.end;
+    var panel = el("code");
+    panel.replaceChildren();
+    var rows = node("div", null, "display:inline-block;min-width:100%;vertical-align:top");
+    panel.appendChild(rows);
+    s.code.split(NL).forEach(function (text, i) {
+      var line = s.nums ? s.nums[i] : s.start + i;
+      var on = line !== null && s.focus.indexOf(line) >= 0;
+      var row = node("div", null, "display:flex;white-space:pre;padding:0 12px 0 0" + (on ? ";background:" + hl : ""));
+      var gut = "position:sticky;left:0;flex:none;box-sizing:content-box;width:4ch;padding:0 12px 0 8px;background:" + (on ? "linear-gradient(" + hl + "," + hl + ")," : "") + bg;
+      var g;
+      if (line === null) {
+        g = node("span", "", gut);
+      } else {
+        g = node("button", line, gut + ";height:auto;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none;font:inherit;text-align:right;cursor:pointer;color:var(--text-muted,#999);user-select:none");
+        g.setAttribute("aria-label", "Explain line " + line);
+        g.title = "Explain this line";
+        g.onclick = function () { ask("walk: explain " + s.file + ":" + line + " (step " + (k + 1) + ")"); };
+      }
+      var c = node("span", text, line === null ? "color:var(--text-muted,#999)" : "");
+      row.appendChild(g); row.appendChild(c);
+      rows.appendChild(row);
+    });
+    el("cap").textContent = s.caption;
+    var v = el("vars");
+    v.replaceChildren();
+    if (s.vars_label || (s.vars && s.vars.length)) {
+      v.appendChild(node("div", s.vars_label || "variables", "color:var(--text-secondary,#666);margin:0 0 4px"));
+    }
+    if (s.vars && s.vars.length) {
+      var grid = node("div", null, "display:grid;grid-template-columns:fit-content(40%) minmax(0,1fr) max-content;column-gap:12px;" + mono);
+      s.vars.forEach(function (x) {
+        var val = x.state === "changed" ? x.before + " → " + x.after : (x.state === "gone" ? x.before : x.after);
+        grid.appendChild(node("span", x.name, wrap));
+        grid.appendChild(node("span", val, wrap));
+        grid.appendChild(node("span", x.state, "color:var(--text-muted,#999)"));
+      });
+      v.appendChild(grid);
+    }
+    if (s.stack && s.stack.length) {
+      v.appendChild(node("div", "stack", "color:var(--text-secondary,#666);margin:8px 0 4px"));
+      s.stack.forEach(function (f) { v.appendChild(node("div", f, wrap + ";" + mono)); });
+    }
+    var j = el("jumps");
+    j.replaceChildren();
+    var at = s.file + ":" + (s.focus.length ? s.focus[0] : s.start);
+    var deeper = node("button", "Explain deeper ↗");
+    deeper.onclick = function () { ask("walk: go deeper on step " + (k + 1) + " (" + at + ")"); };
+    j.appendChild(deeper);
+    (s.jumps || []).forEach(function (jp) {
+      var b = node("button", jp.label + " ↗");
+      b.onclick = function () { ask(jp.prompt); };
+      j.appendChild(b);
+    });
+  }
+  function go(d) {
+    if (!data) { return; }
+    k = (k + d + n) % n;
+    try { render(); } catch (e) { damaged(); }
+  }
+  el("prev").onclick = function () { go(-1); };
+  el("next").onclick = function () { go(1); };
+  root.addEventListener("keydown", function (e) {
+    var d = e.key === "ArrowLeft" ? -1 : (e.key === "ArrowRight" ? 1 : 0);
+    if (!d || e.altKey || e.ctrlKey || e.metaKey) { return; }
+    if (e.shiftKey) { el("code").scrollLeft += d * 80; e.preventDefault(); return; }
+    if (n > 1) { go(d); e.preventDefault(); }
+  });
+  try {
+    var box = el("data"), raw = box.textContent, b64 = "";
+    for (var i = 0; i < raw.length; i++) { if (raw.charCodeAt(i) > 32) { b64 += raw.charAt(i); } }
+    if (fnv(b64) !== box.getAttribute("data-sum")) { throw new Error("checksum"); }
+    data = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), function (ch) { return ch.charCodeAt(0); })));
+    n = data.steps.length;
+    if (n === 1) {
+      ["prev", "next", "pos"].forEach(function (x) { el(x).style.display = "none"; });
+      el("head").textContent = "Code walkthrough: " + data.title + ", one step. Shift with an arrow scrolls the code.";
+    } else {
+      var maxRows = Math.max.apply(null, data.steps.map(function (s) { return s.code.split(NL).length; }));
+      el("code").style.minHeight = (maxRows * 20 + 12) + "px";
+    }
+    if (data.note) { el("note").textContent = data.note; }
+    render();
+  } catch (e) { damaged(); }
+})();
+</script>
+</div>

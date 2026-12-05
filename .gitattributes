@@ -1,0 +1,2 @@
+# Shell scripts run through bash, which stops on a CR: keep them LF on Windows checkouts too.
+*.sh text eol=lf

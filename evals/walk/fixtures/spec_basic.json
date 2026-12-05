@@ -1,0 +1,15 @@
+{
+ "title": "basic",
+ "mode": "walk",
+ "steps": [
+  {
+   "file": "cart.py",
+   "start": 3,
+   "end": 8,
+   "focus": [
+    5
+   ],
+   "caption": "Why this step matters."
+  }
+ ]
+}
