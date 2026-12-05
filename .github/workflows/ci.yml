@@ -2,7 +2,6 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -33,6 +32,12 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code@2.1.330
       - name: Validate the marketplace and every plugin
         run: |
+          # validate reports type errors as warnings and still exits 0, so grep for them too
           for p in . plugins/*/; do
-            claude plugin validate "$p" || exit 1
+            out=$(claude plugin validate "$p" 2>&1) || { echo "$out"; exit 1; }
+            echo "$out"
+            if grep -q 'error TS' <<<"$out"; then
+              echo "::error::$p: claude plugin validate reports type errors"
+              exit 1
+            fi
           done

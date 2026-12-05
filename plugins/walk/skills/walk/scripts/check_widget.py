@@ -33,7 +33,7 @@ Base64 may be wrapped; whitespace (code <= 32, as the widget's script does) is i
 """
 import argparse
 import sys
-sys.dont_write_bytecode = True  # keep __pycache__ out of the synced skills tree
+sys.dont_write_bytecode = True  # keep __pycache__ out of the plugin tree
 import base64
 import html
 import importlib.util

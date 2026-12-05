@@ -292,7 +292,7 @@ class RedactValueTests(unittest.TestCase):
     def test_keyword_hides_value(self):
         sns = "'{" + self.BS + '"Message' + self.BS + '": ' + self.BS + '"{' + self.BS * 3 + '"password' + \
               self.BS * 3 + '": ' + self.BS * 3 + '"hunter2pass' + self.BS * 3 + '"}' + self.BS + '"}' + "'"
-        for raw in ("['app', '--password=hunter2pass']", "'Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b'",
+        for raw in ("['app', '--password=hunter2pass']", "'Authorization: Token 9944b091" "99c62bcf9418ad846dd0e4bbdfc6ee4b'",
                     sns, "{'password': 'hunter2'}", "'DB_PASSWORD=hunter2pass" + self.BS + "nAPI_KEY=abc123def456'",
                     "b'SECRET_KEY=s3cr3tvalue'", "token: abc123xyz", "PRICING_API_KEY=abc123def",
                     "{'user': 'a', 'password': 'hunter2pass...", "{'X-Api-Key': 'abc123def456'}",

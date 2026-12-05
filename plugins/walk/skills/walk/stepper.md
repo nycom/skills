@@ -1,6 +1,6 @@
 # Stepper reference
 
-Shared by `/walk` and `/debug-walk`. `<skill dir>` below is the walk skill's base directory (for debug-walk, its sibling `../walk`). One stepper = one `show_widget` call holding a whole tour; Prev/Next and ←/→ run locally, so browsing costs no turns (Shift+←/→ scrolls a wide code panel; a one-step tour hides Prev/Next, and on a live card ←/→ from a focused line number scrolls it).
+Shared by `/walk:walk` and `/walk:debug-walk`. `<skill dir>` below is the walk skill's base directory (for debug-walk, its sibling `../walk`). One stepper = one `show_widget` call holding a whole tour; Prev/Next and ←/→ run locally, so browsing costs no turns (Shift+←/→ scrolls a wide code panel; a one-step tour hides Prev/Next, and on a live card ←/→ from a focused line number scrolls it).
 
 ## Build and render
 
