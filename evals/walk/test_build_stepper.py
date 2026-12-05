@@ -47,7 +47,7 @@ def step(file="cart.py", start=3, end=8, **kw):
 
 
 def smoke(path, *args):
-    return subprocess.run(["node", str(HERE / "js_smoke.js"), str(path)] + list(args), capture_output=True, text=True)
+    return subprocess.run(["node", str(HERE / "js_smoke.js"), str(path)] + list(args), capture_output=True, text=True, encoding="utf-8")
 
 
 class BuildStepperTests(unittest.TestCase):

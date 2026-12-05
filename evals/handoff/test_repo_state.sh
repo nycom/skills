@@ -56,7 +56,7 @@ git -C "$r" checkout -q --detach
 has "$(bash "$STATE" "$r")" "branch: detached |" "detached HEAD"
 
 # the claim snippet from SKILL.md, step 1, pointed at a temp dir instead of ~/.claude/handoffs
-snippet=$(awk '/\*\*Claim the file\*\*/{f=1;next} f&&/```bash/{g=1;next} g&&/```/{exit} g' "$SKILL/SKILL.md")
+snippet=$(awk '/\*\*Claim the file\*\*/{f=1;next} f&&/```bash/{g=1;next} g&&/```/{exit} g' "$SKILL/SKILL.md" | tr -d '\r')
 [ -n "$snippet" ] && ok "snippet found in SKILL.md" || no "snippet found in SKILL.md"
 claim() { # claim <dir> <slug>
   local s=${snippet//\~\/.claude\/handoffs/$1}; s=${s//<short slug>/$2}; bash -c "$s"
