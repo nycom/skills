@@ -1,0 +1,7 @@
+html = "</script><b>bold</b>"
+/* c */ <!-- c -->
+tpl = `hello ${x}`
+	indented with a tab
+café   after a line separator
+print("a\nb")
+end

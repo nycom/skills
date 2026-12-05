@@ -1,0 +1,7 @@
+{"title": "test_bulk_discount (live)", "mode": "trace", "stop": 3,
+ "note": "Trail: cart.py:14 → cart.py:15 → pricing.py:7",
+ "steps": [{"file": "pricing.py", "start": 2, "end": 12, "focus": [7],
+  "caption": "Inside apply_discount, where price and qty arrived as expected. Line 7 holds a key literal in the source, shown as written. Next, lines 9 and 10 both apply the bulk cut when qty reaches BULK_QTY, so the discount lands twice.",
+  "vars": [{"name": "price", "before": null, "after": "100.0", "state": "local"}, {"name": "qty", "before": null, "after": "10", "state": "local"}],
+  "vars_label": "locals at this stop",
+  "stack": ["apply_discount  pricing.py:7", "total  cart.py:15", "test_bulk_discount  test_cart.py:7"]}]}

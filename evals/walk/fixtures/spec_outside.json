@@ -1,0 +1,15 @@
+{
+ "title": "outside",
+ "mode": "walk",
+ "steps": [
+  {
+   "file": "../fixtures/long.py",
+   "start": 1,
+   "end": 2,
+   "focus": [
+    1
+   ],
+   "caption": "Why this step matters."
+  }
+ ]
+}
