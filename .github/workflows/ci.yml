@@ -1,0 +1,38 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Shell scripts parse and pass shellcheck
+        run: |
+          git ls-files -z '*.sh' | xargs -0 -n1 bash -n
+          git ls-files -z '*.sh' | xargs -0 shellcheck
+      - name: JSON files are valid
+        run: git ls-files -z '*.json' | xargs -0 -n1 jq empty
+      - name: Hygiene (personal data, attribution, token-shaped literals)
+        run: bash .github/scripts/hygiene.sh
+      - name: handoff evals
+        run: bash evals/handoff/test_repo_state.sh
+      # Never run pytest discovery over evals/walk/cart: it fails on purpose (the debug-walk demo bug).
+      - name: walk evals
+        working-directory: evals/walk
+        run: python3 -B -m unittest test_build_stepper test_check_widget
+      # Pinned like the other nycom plugin repos: bump on purpose.
+      - run: npm install -g @anthropic-ai/claude-code@2.1.330
+      - name: Validate the marketplace and every plugin
+        run: |
+          for p in . plugins/*/; do
+            claude plugin validate "$p" || exit 1
+          done
