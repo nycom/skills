@@ -303,7 +303,7 @@ def build_step(i, step, root):
     if len(out["caption"]) > MAX_CAPTION:
         raise Split("step %d caption %d > %d characters, shorten it" % (i, len(out["caption"]), MAX_CAPTION))
     secret, link = secret_path(step["file"], root), root / step["file"]
-    if not link.is_file() and not (secret and link.is_symlink()):  # the OS path: nosuchdir/.. is not found
+    if through_missing_dir(root, step["file"]) or (not link.is_file() and not (secret and link.is_symlink())):
         raise SpecError("step %d: %s not found" % (i, step["file"]))
     if secret or has_private_key(path):  # a dangling secret symlink (.env -> absent .env.local) is skipped too
         out.update(code=SKIPPED, nums=[None], focus=[])
@@ -438,6 +438,16 @@ def markdown(data):
     if data.get("note"):
         out.append(data["note"])
     return "\n".join(out).rstrip("\n") + "\n"
+
+
+def through_missing_dir(root, rel):
+    """True if a folder on the way to rel is missing: POSIX fails nosuchdir/.., Windows resolves it on paper."""
+    p = root
+    for part in pathlib.PurePath(rel).parts[:-1]:
+        p = p / part
+        if not p.is_dir():
+            return True
+    return False
 
 
 def main(argv=None):
