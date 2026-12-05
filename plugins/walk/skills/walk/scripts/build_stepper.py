@@ -442,8 +442,8 @@ def markdown(data):
 
 def main(argv=None):
     for stream in (sys.stdin, sys.stdout, sys.stderr):  # a Windows console or redirect defaults to cp1252
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8")
+        if hasattr(stream, "reconfigure"):  # output keeps a lenient handler: a non-UTF-8 path still prints
+            stream.reconfigure(encoding="utf-8", **({} if stream is sys.stdin else {"errors": "backslashreplace"}))
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--spec", required=True, help="spec JSON file, or - for stdin")
     ap.add_argument("--root", required=True, help="directory step files are relative to")

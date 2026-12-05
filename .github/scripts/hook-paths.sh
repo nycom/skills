@@ -11,7 +11,8 @@ for f in plugins/*/hooks/hooks.json; do
   [ -f "$f" ] || continue
   root=${f%/hooks/hooks.json}
   n=$((n+1))
-  keys=$(jq -r '.hooks | keys[]' "$f" | tr -d '\r') || { echo "::error file=$f::cannot read the hooks object"; rc=1; continue; }
+  keys=$(jq -r '.hooks | keys[]' "$f") || { echo "::error file=$f::cannot read the hooks object"; rc=1; continue; }
+  keys=$(tr -d '\r' <<<"$keys")
   for e in $keys; do
     case "$events" in *" $e "*) ;; *) echo "::error file=$f::unknown hook event: $e"; rc=1 ;; esac
   done

@@ -69,7 +69,8 @@ for x in "$a" "$b" "$c"; do [ -f "$x" ] && [ ! -s "$x" ] || no "claimed file exi
 p=$(claim "$H" 'Feat/Auth: fix!')
 case "$p" in *-feat-auth-fix.md) ok "slug sanitized ($(basename "$p"))";; *) no "slug sanitized: $p";; esac
 mkdir "$T/ro"; chmod 555 "$T/ro"
-if [ -w "$T/ro" ]; then echo "skip unwritable dir (running as root)"; else
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) ro_skip="not enforced on Windows" ;; *) ro_skip="running as root" ;; esac
+if [ -w "$T/ro" ] || [ "$ro_skip" = "not enforced on Windows" ]; then echo "skip unwritable dir ($ro_skip)"; else
   err=$(claim "$T/ro" x 2>&1 >/dev/null); rc=$?
   [ $rc -ne 0 ] && grep -q "cannot claim" <<<"$err" && ok "unwritable dir stops with 'cannot claim'" || no "unwritable dir: rc=$rc err=$err"
 fi
