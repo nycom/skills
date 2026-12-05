@@ -29,7 +29,7 @@ Then restart the session.
 
 ## Install
 
-**A. From claude-kit**, once these plugins are listed there:
+**A. From claude-kit** (recommended):
 
 ```
 /plugin marketplace add nycom/claude-kit
