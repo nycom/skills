@@ -1,0 +1,8 @@
+{
+  "name": "handoff",
+  "version": "0.1.0",
+  "description": "Writes a verified handoff file (git state per repo by command, claims tagged verified or not, secrets redacted) so a fresh session can continue the work, and resumes from one with a drift check. Snapshots git state before compaction.",
+  "author": { "name": "nycom", "url": "https://github.com/nycom" },
+  "license": "MIT",
+  "keywords": ["claude-code", "skill", "handoff", "session", "git", "compaction"]
+}

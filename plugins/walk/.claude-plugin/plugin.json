@@ -1,0 +1,8 @@
+{
+  "name": "walk",
+  "version": "0.1.0",
+  "description": "Code walkthroughs as an interactive stepper in chat: the real code at every stop with Prev/Next, click-a-line-to-ask and jump-into buttons. debug-walk records a failing test under a real debugger and shows the stops with the variables that changed.",
+  "author": { "name": "nycom", "url": "https://github.com/nycom" },
+  "license": "MIT",
+  "keywords": ["claude-code", "skill", "code-walkthrough", "debugger", "code-review"]
+}

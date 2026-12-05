@@ -1,0 +1,19 @@
+{
+  "name": "nycom-skills",
+  "owner": { "name": "nycom", "url": "https://github.com/nycom" },
+  "metadata": { "description": "nycom's Claude Code skills: verified session handoffs and interactive code walkthroughs." },
+  "plugins": [
+    {
+      "name": "handoff",
+      "source": "./plugins/handoff",
+      "description": "Skill /handoff:handoff: write a verified handoff file for a fresh session, or resume from one with a drift check.",
+      "category": "skill"
+    },
+    {
+      "name": "walk",
+      "source": "./plugins/walk",
+      "description": "Skills /walk:walk and /walk:debug-walk: code and debugger walkthroughs as an interactive stepper in chat.",
+      "category": "skill"
+    }
+  ]
+}
