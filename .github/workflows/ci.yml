@@ -14,30 +14,46 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Shell scripts parse and pass shellcheck
-        run: |
-          git ls-files -z '*.sh' | xargs -0 -n1 bash -n
-          git ls-files -z '*.sh' | xargs -0 shellcheck
+      - name: Shell scripts pass shellcheck
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck
       - name: JSON files are valid
         run: git ls-files -z '*.json' | xargs -0 -n1 jq empty
       - name: Hygiene (personal data, attribution, token-shaped literals)
         run: bash .github/scripts/hygiene.sh
-      - name: handoff evals
-        run: bash evals/handoff/test_repo_state.sh
-      # Never run pytest discovery over evals/walk/cart: it fails on purpose (the debug-walk demo bug).
-      - name: walk evals
-        working-directory: evals/walk
-        run: python3 -B -m unittest test_build_stepper test_check_widget
+      - name: Hook events are known and hook scripts exist
+        run: bash .github/scripts/hook-paths.sh
       # Pinned like the other nycom plugin repos: bump on purpose.
       - run: npm install -g @anthropic-ai/claude-code@2.1.330
       - name: Validate the marketplace and every plugin
+        run: bash .github/scripts/validate-plugins.sh
+
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash # Git Bash on Windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Shell scripts parse
+        run: git ls-files -z '*.sh' | xargs -0 -n1 bash -n
+      - name: handoff evals
         run: |
-          # validate reports type errors as warnings and still exits 0, so grep for them too
-          for p in . plugins/*/; do
-            out=$(claude plugin validate "$p" 2>&1) || { echo "$out"; exit 1; }
-            echo "$out"
-            if grep -q 'error TS' <<<"$out"; then
-              echo "::error::$p: claude plugin validate reports type errors"
-              exit 1
-            fi
-          done
+          bash evals/handoff/test_repo_state.sh
+          bash evals/handoff/test_hooks.sh
+      # Never run pytest discovery over evals/walk/cart: it fails on purpose (the debug-walk demo bug).
+      - name: walk evals
+        working-directory: evals/walk
+        run: |
+          # python3 may be missing, or the Windows Store stub that only prints a hint: take the first that runs
+          for py in python3 python; do "$py" -c 'import sys' >/dev/null 2>&1 && break; done
+          "$py" -B -m unittest test_build_stepper test_check_widget

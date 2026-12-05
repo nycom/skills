@@ -9,7 +9,7 @@ ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 SNAP=$ROOT/plugins/handoff/hooks/snapshot.sh
 RULE=$ROOT/plugins/handoff/hooks/rule.sh
 BASH_BIN=$(command -v bash)
-T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+T=$(mktemp -d); trap 'chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"' EXIT
 mkdir "$T/home" "$T/tmp" "$T/scratch"
 export HOME=$T/home TMPDIR=$T/tmp HANDOFF_SCRATCH_ROOT=$T/scratch
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@example.com GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@example.com
