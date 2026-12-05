@@ -82,7 +82,7 @@ cd evals/walk && python3 -B -m unittest test_build_stepper test_check_widget
 
 The walk tests need Python 3 and Node. Do not run pytest discovery over `evals/walk/cart`: its tests fail on purpose, as the bug debug-walk is evaluated on. `evals/walk/mcp_smoke.py` drives a real mcp-debugger over stdio; it needs network access and a venv with debugpy and pytest, so CI skips it. The behavioural scenarios are in `evals/handoff/README.md` and `evals/walk/scenarios.md`.
 
-CI also checks every shell script with shellcheck, every JSON file, `claude plugin validate` on the marketplace and each plugin, and a hygiene grep for personal paths, attribution lines and token-shaped literals. Test fixtures that need a token-shaped value build it at runtime (`"ghp_" + "Q" * 36`) so the committed text never holds one.
+CI runs these tests on Linux, macOS and Windows (Git Bash). It also checks every shell script with shellcheck, every JSON file, `claude plugin validate` on the marketplace and each plugin (failing on its warnings too), that every hook event is a known one and every hook script exists, and a hygiene grep for personal paths, attribution lines and token-shaped literals. Test fixtures that need a token-shaped value build it at runtime (`"ghp_" + "Q" * 36`) so the committed text never holds one.
 
 ## License
 
